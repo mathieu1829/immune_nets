@@ -42,7 +42,7 @@ def loadRepertoires():
 
             if dataset is None:
                 print(f"\tDataset: {name} - not present the db; initializing ...")
-                immuneRepertoires[group] = ImmuneRepertoireFactory.fromCSV(name=f"{group} test repertoire",desc=" ",path=groupPaths[group])
+                immuneRepertoires[group] = ImmuneRepertoireFactory.from_10x_csv(name=f"{group} test repertoire",desc=" ",path=groupPaths[group])
                 datasets[group].repertoires = [
                     RepertoireMapper.fromImmuneRepertoire(immuneRepertoires[group])
                     ]

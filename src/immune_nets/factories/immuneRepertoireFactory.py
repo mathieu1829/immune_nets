@@ -5,7 +5,7 @@ from immune_nets.creation.algorithms.common_methods import split_tcr_column
 
 class ImmuneRepertoireFactory:
     @staticmethod
-    def fromCSV(path, name, desc) -> ImmuneRepertoire:
+    def from_10x_csv(path, name, desc) -> ImmuneRepertoire:
         df =  pd.read_csv(path)
         df['tcra_aa'] = df['cdr3s_aa'].apply(lambda x: split_tcr_column(x, subunit="TRA"))
         df['tcrb_aa'] = df['cdr3s_aa'].apply(lambda x: split_tcr_column(x, subunit="TRB"))
@@ -14,4 +14,4 @@ class ImmuneRepertoireFactory:
 
     @classmethod
     def fromCSVTest(cls,path) -> ImmuneRepertoire:
-        return cls.fromCSV(path=path, name="test repertoire", desc=" ")
+        return cls.from_10x_csv(path=path, name="test repertoire", desc=" ")

@@ -34,7 +34,7 @@ class testORM(unittest.TestCase):
         self.confirmDeletion(stmt, session)
 
     def getRepertoire(self) -> Repertoire:
-        return RepertoireFactory.fromCSV(name=self.repertoireName,desc="some bile sample", path = self.covid_clonotype_path)
+        return RepertoireFactory.from_10x_csv(name=self.repertoireName,desc="some bile sample", path = self.covid_clonotype_path)
 
     def test_ORMConnetion(self):
         with engine.connect() as connection:

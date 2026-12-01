@@ -34,7 +34,7 @@ def add_repertoire_to_dataset(
 
             repertoire = (
                 RepertoireFactory
-                .fromCSV(
+                .from_10x_csv(
                     name=name,
                     desc=desc,
                     path=tmp.name

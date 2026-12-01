@@ -13,12 +13,12 @@ class TestInitialAnalysisClusterJob(unittest.TestCase):
         healthy1Path = testDataPath / "healthy_test_clonotypes_1.csv"
         cls.all_repertoires = {
                                 "covid": [
-                                    ImmuneRepertoireFactory.fromCSV(path=covid0Path, name=f"test covid 0", desc="test repertoire"),
-                                    ImmuneRepertoireFactory.fromCSV(path=covid1Path, name=f"test covid 1", desc="test repertoire"),
+                                    ImmuneRepertoireFactory.from_10x_csv(path=covid0Path, name=f"test covid 0", desc="test repertoire"),
+                                    ImmuneRepertoireFactory.from_10x_csv(path=covid1Path, name=f"test covid 1", desc="test repertoire"),
                                     ],
                                 "healthy": [
-                                    ImmuneRepertoireFactory.fromCSV(path=healthy0Path, name=f"test healthy 0", desc="test repertoire"),
-                                    ImmuneRepertoireFactory.fromCSV(path=healthy1Path, name=f"test healthy 1", desc="test repertoire"),
+                                    ImmuneRepertoireFactory.from_10x_csv(path=healthy0Path, name=f"test healthy 0", desc="test repertoire"),
+                                    ImmuneRepertoireFactory.from_10x_csv(path=healthy1Path, name=f"test healthy 1", desc="test repertoire"),
                                     ]
                                 }
     def test_clusterJob(self):

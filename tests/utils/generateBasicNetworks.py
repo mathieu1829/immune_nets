@@ -28,7 +28,7 @@ def generateBasicNetworks():
     statList = []
 
     for group,path,num in zip(groups,paths,nums):
-        repertoire = ImmuneRepertoireFactory.fromCSV(path=path, name=f"{group} repertoire", desc = " ")
+        repertoire = ImmuneRepertoireFactory.from_10x_csv(path=path, name=f"{group} repertoire", desc = " ")
          
         net = simpleBetaDistance(repertoire=repertoire,
                                     distance=distance_fun,

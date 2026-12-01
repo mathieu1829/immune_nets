@@ -31,7 +31,7 @@ def loadDatasetsFromFile(groupPaths, db=False):
                     "path":path
                     }
             
-            repertoire = ImmuneRepertoireFactory.fromCSV(**args) if not db else RepertoireFactory.fromCSV(**args)
+            repertoire = ImmuneRepertoireFactory.from_10x_csv(**args) if not db else RepertoireFactory.from_10x_csv(**args)
             repertoireList.append(repertoire)
         repertoireDatasets[group] = repertoireList
     return repertoireDatasets
