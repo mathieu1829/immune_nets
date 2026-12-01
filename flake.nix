@@ -10,7 +10,6 @@
         inherit system;
       };
 
-      PGDATA = "${toString ./.}/.pg";
       PORT = "5432";
       CRSRA = "SRR14243987";
       postgresConf = pkgs.writeText "postgresql.conf"
@@ -30,7 +29,7 @@
             logging_collector = on
             log_min_error_statement = error
             listen_addresses = '''
-            unix_socket_directories = '${PGDATA}'
+            unix_socket_directories = '.'
           '';
 
       enter-env-pg-command = pkgs.writeShellScriptBin "enter-env-pg" ''
@@ -78,14 +77,14 @@
           # Setup: other env variables
           export SRA=${CRSRA}
           export PGPORT="${PORT}"
-          export PGHOST="${PGDATA}"
-          export PGDATA="${PGDATA}"
-          if [ ! -d ${PGDATA} ]; then
-            pg_ctl initdb -D ${PGDATA} -o "-U postgres --no-locale"
-            cat "${postgresConf}" >> ${PGDATA}/postgresql.conf
+          export PGHOST="$PWD/.pg"
+          export PGDATA="$PWD/.pg"
+          if [ ! -d $PGDATA ]; then
+            pg_ctl initdb -D $PGDATA -o "-U postgres --no-locale"
+            cat "${postgresConf}" >> $PGDATA/postgresql.conf
           fi
 
-          pg_ctl -D ${PGDATA} start
+          pg_ctl -D $PGDATA start
 
           # Wait for DB to come online
           until pg_isready -p $PGPORT -h "$PGHOST" -U postgres >/dev/null 2>&1; do
@@ -103,17 +102,6 @@
 
           echo "Database ready."
 
-          echo initiating subshell
-          echo all done - exit subshell to shutdown postgress
-
-          if [ -n "$NIX_SHELL_COMMAND" ]; then
-            $NIX_SHELL_COMMAND
-          else
-            bash
-          fi
-
-          pg_ctl stop 
-          echo postgresql shutdown correctly - you may exit the shell now
 
           set +e
         '';
@@ -126,10 +114,23 @@
         # Also allows for both:
         # * micromamba environment visibility
         # * ensuring that env is activated only once
-        runScript = ''
-          bash --rcfile <(
-            echo 'eval "$(micromamba shell activate --shell posix --name ${name})"'
-          )
+        runScript = pkgs.writeShellScript "activate-dev-shell" ''
+          echo Activated dev shelL
+
+          if [ -n "$NIX_SHELL_COMMAND" ]; then
+            bash --rcfile <(
+              echo 'eval "$(micromamba shell activate --shell posix --name ${name})"'
+            ) -c $NIX_SHELL_COMMAND
+          else
+            bash --rcfile <(
+              echo 'eval "$(micromamba shell activate --shell posix --name ${name})"'
+            ) 
+          fi
+
+          pg_ctl stop 
+
+          echo Deactivated dev shell
+
         '';
       };
     in
