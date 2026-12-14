@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
-from src.factories import ImmuneRepertoireFactory
-from src.cluster.optimizerClusterJob import runClusterJob
+from immune_nets.factories import ImmuneRepertoireFactory
+from immune_nets.cluster.optimizerClusterJob import runProcesses
 
 class TestClusterJob(unittest.TestCase):
     @classmethod
@@ -12,27 +12,17 @@ class TestClusterJob(unittest.TestCase):
         healthy0Path = testDataPath / "healthy_test_clonotypes_0.csv"
         healthy1Path = testDataPath / "healthy_test_clonotypes_1.csv"
         cls.all_repertoires = {
-                                "covid vs healthy": {
-                                    "covid": [
-                                        ImmuneRepertoireFactory.fromCSV(path=covid0Path, name=f"test covid 0", desc="test repertoire"),
-                                        ImmuneRepertoireFactory.fromCSV(path=covid1Path, name=f"test covid 1", desc="test repertoire"),
-                                        ],
-                                    "healthy": [
-                                        ImmuneRepertoireFactory.fromCSV(path=healthy0Path, name=f"test healthy 0", desc="test repertoire"),
-                                        ImmuneRepertoireFactory.fromCSV(path=healthy1Path, name=f"test healthy 1", desc="test repertoire"),
-                                        ]
-                                    },
-                                "covid_0 vs covid_1": {
-                                    "covid_0": [ImmuneRepertoireFactory.fromCSV(path=covid0Path, name=f"test covid 0", desc="test repertoire")],
-                                    "covid_1": [ImmuneRepertoireFactory.fromCSV(path=covid1Path, name=f"test covid 1", desc="test repertoire")]
-                                    },
-                                "healthy_0 vs healthy_1": {
-                                    "healthy_0": [ImmuneRepertoireFactory.fromCSV(path=healthy0Path, name=f"test healthy 0", desc="test repertoire")],
-                                    "healthy_1": [ImmuneRepertoireFactory.fromCSV(path=healthy1Path, name=f"test healthy 1", desc="test repertoire")]
-                                    }
+                                "covid": [
+                                    ImmuneRepertoireFactory.from_10x_csv(path=covid0Path, name=f"test covid 0", desc="test repertoire"),
+                                    ImmuneRepertoireFactory.from_10x_csv(path=covid1Path, name=f"test covid 1", desc="test repertoire"),
+                                    ],
+                                "healthy": [
+                                    ImmuneRepertoireFactory.from_10x_csv(path=healthy0Path, name=f"test healthy 0", desc="test repertoire"),
+                                    ImmuneRepertoireFactory.from_10x_csv(path=healthy1Path, name=f"test healthy 1", desc="test repertoire"),
+                                    ]
                                 }
     def test_clusterJob(self):
-        runClusterJob(self.all_repertoires, run_id=0, numOfTrials=3, testCase=True)
+        runProcesses(self.all_repertoires, run_id=0, numOfTrials=3, testCase=True)
 
 if __name__ == '__main__':
     unittest.main()

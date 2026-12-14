@@ -1,11 +1,11 @@
 from pathlib import Path
 
-from src.creation.algorithms.simpleBetaDistance import simpleBetaDistance
-from src.creation.distance.alignment import sequenceAligner
+from immune_nets.creation.algorithms.simpleBetaDistance import simpleBetaDistance
+from immune_nets.creation.distance.alignment import sequenceAligner
 
-from src.mappers import ImmuneNetworkMapper, GraphStatsMapper
-from src.entities import GraphStats
-from src.factories import ImmuneRepertoireFactory
+from immune_nets.mappers import ImmuneNetworkMapper, GraphStatsMapper
+from immune_nets.entities import GraphStats
+from immune_nets.factories import ImmuneRepertoireFactory
 
 def generateBasicNetworks():
     root_dir = Path(__file__).parent.parent.parent
@@ -28,7 +28,7 @@ def generateBasicNetworks():
     statList = []
 
     for group,path,num in zip(groups,paths,nums):
-        repertoire = ImmuneRepertoireFactory.fromCSV(path=path, name=f"{group} repertoire", desc = " ")
+        repertoire = ImmuneRepertoireFactory.from_10x_csv(path=path, name=f"{group} repertoire", desc = " ")
          
         net = simpleBetaDistance(repertoire=repertoire,
                                     distance=distance_fun,
