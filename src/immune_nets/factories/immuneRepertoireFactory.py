@@ -4,11 +4,13 @@ from immune_nets.entities import ImmuneRepertoire
 from immune_nets.creation.algorithms.common_methods import split_tcr_column
 
 class ImmuneRepertoireFactory:
+
     @staticmethod
     def from_10x_csv(path, name, desc) -> ImmuneRepertoire:
         df =  pd.read_csv(path)
-        df['tcra_aa'] = df['cdr3s_aa'].apply(lambda x: split_tcr_column(x, subunit="TRA"))
-        df['tcrb_aa'] = df['cdr3s_aa'].apply(lambda x: split_tcr_column(x, subunit="TRB"))
+        if "tcrb_aa" not in df.columns:
+            df['tcra_aa'] = df['cdr3s_aa'].apply(lambda x: split_tcr_column(x, subunit="TRA"))
+            df['tcrb_aa'] = df['cdr3s_aa'].apply(lambda x: split_tcr_column(x, subunit="TRB"))
         new_repertoire = ImmuneRepertoire(name=name, description=desc, clones=df)
         return new_repertoire
 

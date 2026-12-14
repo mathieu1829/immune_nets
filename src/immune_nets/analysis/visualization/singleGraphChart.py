@@ -18,14 +18,14 @@ def singleGraphChart(name, immuneNet, filename):
     plt.savefig(filename)
 
 if __name__ == "__main__":
-    root_dir = Path(__file__).parent.parent.parent.parent
+    root_dir = Path.cwd()
     
-    healthy_path = root_dir / "tests/test_data/healthy_test_clonotypes_1.csv" #healthy
+    healthy_path = root_dir / "post_selection_sample.csv" #healthy
     repertoire = ImmuneRepertoireFactory.fromCSVTest(healthy_path)
     distance_fun = sequenceAligner("BLOSUM62")
     immuneNet = simpleVectorBetaDistance(repertoire=repertoire,
                                      distance=distance_fun,
-                                     threshold=0.2)
+                                     threshold=0.21)
 
-    singleGraphChart("healthy repertorie",repertoire,immuneNet)
+    singleGraphChart("healthy repertorie",immuneNet, "single_graph.png")
 
